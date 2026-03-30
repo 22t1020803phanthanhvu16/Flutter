@@ -1,0 +1,52 @@
+import 'package:flutter/material.dart';
+
+class My_login extends StatelessWidget {
+My_login({super.key});
+final _formKey = GlobalKey<FormState>();
+  @override
+  Widget build(BuildContext context) {
+    
+    return Scaffold(
+      body:Form( 
+      key: _formKey,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+        TextFormField(
+          decoration: InputDecoration(labelText: 'Ten nguoi dung'),
+          validator: (value) {
+            if (value == null || value.isEmpty) {
+              return 'vui long nhap ten nguoi dung';
+            }
+            return null;
+          },
+        ),
+        TextFormField(
+          controller: TextEditingController(),
+          decoration: InputDecoration(labelText: 'Mat khau',
+          border:OutlineInputBorder(),
+          prefixIcon: Icon(Icons.lock),),
+          validator: (value) {
+            if (value == null || value.isEmpty) {
+              return 'vui long nhap mat khau';
+            }
+            return null;
+          },
+          
+
+        ),
+        ElevatedButton(onPressed:  ()
+        {
+          if (_formKey.currentState!.validate()) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Processing Data')),
+            );
+          }
+        }, child: Text('Submit'))
+  
+      ],),
+      )
+      );
+  }
+}
